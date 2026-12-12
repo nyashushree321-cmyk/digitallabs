@@ -1,0 +1,707 @@
+/* ==========================================================================
+   DIGITAL PANDA LABS — THEME UPGRADE  (loads LAST on every page)
+   Mid-tone "deep ocean" palette: richer than the old pastel look, but never
+   black. Animated gradient backgrounds, floating shapes, glass cards,
+   glow buttons, scroll progress, hero particle canvas.
+   To tweak the whole colour scheme, change the variables below.
+   ========================================================================== */
+
+:root{
+  --u-ink:#f2f8fa;
+  --u-muted:#b6cbd3;
+  --u-soft:#8fb0bb;
+
+  --u-green:#34d399;
+  --u-green-d:#10b981;
+  --u-cyan:#38d5f0;
+  --u-amber:#fbbf24;
+  --u-violet:#a78bfa;
+  --u-pink:#f472b6;
+
+  --u-line:rgba(255,255,255,.14);
+  --u-card:rgba(255,255,255,.07);
+  --u-card-hi:rgba(255,255,255,.11);
+
+  /* section gradients (mid-dark, not over-dark) */
+  --u-g-ocean:linear-gradient(135deg,#123b52 0%,#0f4c5a 52%,#17405f 100%);
+  --u-g-indigo:linear-gradient(135deg,#1b2f68 0%,#22407c 52%,#1a3560 100%);
+  --u-g-emerald:linear-gradient(135deg,#0f4641 0%,#13594f 52%,#0f4249 100%);
+  --u-g-plum:linear-gradient(135deg,#2a2c68 0%,#2f3a7d 50%,#1f3c66 100%);
+  --u-g-hero:radial-gradient(ellipse 80% 60% at 15% 0%,rgba(56,213,240,.28),transparent 60%),
+             radial-gradient(ellipse 70% 60% at 90% 20%,rgba(139,92,246,.30),transparent 60%),
+             radial-gradient(ellipse 70% 70% at 50% 110%,rgba(52,211,153,.25),transparent 60%),
+             linear-gradient(160deg,#15405a 0%,#1a3470 55%,#0f4a52 100%);
+
+  /* override old tokens used by earlier stylesheets */
+  --bg:#123b52; --bg2:#164559; --bg3:#1b4f66;
+  --card:#17475d; --text:#e9f3f6; --text2:#b6cbd3;
+  --border:rgba(255,255,255,.12); --border2:rgba(255,255,255,.18);
+  --green:#34d399; --green2:#10b981; --green3:#6ee7b7;
+}
+
+/* ───────── base ───────── */
+html{scroll-behavior:smooth}
+html body{
+  background:#102f45 !important;
+  color:var(--u-ink) !important;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+html body::before{display:none !important}
+::selection{background:#34d399;color:#073b2e}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#0e2c40}
+::-webkit-scrollbar-thumb{background:linear-gradient(#34d399,#38d5f0);border-radius:10px;border:2px solid #0e2c40}
+
+html body h1,html body h2,html body h3,html body h4,html body h5{color:#fff !important}
+html body p,html body li,html body .sd,html body .sec-desc,html body .cm-desc,html body .map-desc,
+html body .career-hero p,html body .story-body,html body .svc-lead,html body .hero-sub{color:var(--u-muted) !important}
+html body a{transition:color .2s,background .2s,border-color .2s,box-shadow .25s,transform .25s}
+
+/* gradient accent words inside headings */
+html body h1 em,html body h2 em,html body h3 em,html body .s-title em,html body .sec-title em,
+html body h1 span.hl,html body h2 span.hl,html body .hero h1 em,html body .svc-hero h1 em,
+html body .page-hero h1 em,html body .career-hero h1 em,html body .cm-title em,html body .map-title em,
+html body .story-title em,html body .svc-h2 em{
+  font-style:normal !important;
+  background:linear-gradient(100deg,#6ee7b7 0%,#38d5f0 50%,#a5b4fc 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent !important;
+  animation:uShine 6s linear infinite;
+}
+@keyframes uShine{to{background-position:200% center}}
+
+/* ───────── announcement bar + navbar ───────── */
+html body .ann-bar{
+  background:linear-gradient(90deg,#0d6b57,#0f7c8a,#3b4fc4,#0f7c8a,#0d6b57) !important;
+  background-size:300% 100% !important;animation:uBar 14s linear infinite;
+  border-bottom:0 !important;color:#eafff6 !important;
+}
+html body .ann-bar a{color:#fff !important;text-decoration:underline}
+@keyframes uBar{to{background-position:300% 0}}
+
+html body nav,html body #navbar{
+  background:rgba(14,48,68,.82) !important;
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid rgba(255,255,255,.12) !important;
+  box-shadow:0 10px 30px rgba(4,20,32,.28);
+  transition:background .3s,box-shadow .3s;
+}
+html body nav.u-stuck,html body #navbar.u-stuck{background:rgba(12,42,60,.94) !important;box-shadow:0 14px 40px rgba(4,20,32,.4)}
+html body nav::before,html body nav::after{display:none !important}
+html body .nav-links>li>a{color:#d4e5ea !important;border-radius:9px;position:relative}
+html body .nav-links>li>a:hover,html body .nav-links>li>a.active,html body .nav-links>li>a[aria-current]{
+  color:#fff !important;background:rgba(52,211,153,.16) !important}
+html body .nav-links>li>a::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#34d399,#38d5f0);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+html body .nav-links>li>a:hover::after{transform:scaleX(1)}
+html body .nav-logo img{border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+html body .nav-signin{color:#e3f1f4 !important;border:1px solid rgba(255,255,255,.28) !important;background:rgba(255,255,255,.05) !important}
+html body .nav-signin:hover{background:rgba(52,211,153,.18) !important;border-color:#34d399 !important}
+html body .hamburger span{background:#fff !important}
+
+/* dropdown */
+html body .drop{
+  background:rgba(16,52,74,.97) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 30px 70px rgba(2,14,24,.55),0 0 0 1px rgba(56,213,240,.08) !important;
+}
+html body .drop-item{color:#e3f1f4 !important}
+html body .drop-item:hover,html body .drop-item:focus-visible{background:linear-gradient(110deg,rgba(52,211,153,.2),rgba(56,213,240,.1)) !important}
+html body .di-t{color:#fff !important}
+html body .di-s{color:#a9c4cd !important}
+html body .di-img{background:#fff !important;border:0 !important}
+/* mobile menu */
+html body .mob{background:rgba(12,42,60,.985) !important;border-top:1px solid rgba(255,255,255,.1) !important}
+html body .mob-links>li>a,html body .mob-sub a{color:#e3f1f4 !important}
+html body .mob-links>li>a:hover,html body .mob-sub a:hover{background:rgba(52,211,153,.16) !important;color:#fff !important}
+html body .mob-cta-sec{color:#fff !important;border-color:rgba(255,255,255,.3) !important}
+
+/* ───────── buttons ───────── */
+html body .btn-pri,html body .nav-cta,html body .mob-cta-pri,html body .career-btn-primary,
+html body .about-hero-actions .primary,html body .sub-btn,html body .sub-btn-teal,html body .prod-cta,
+html body .launch,html body .launch-btn{
+  background:linear-gradient(120deg,#10b981 0%,#14b8a6 50%,#0ea5e9 100%) !important;
+  background-size:180% 100% !important;
+  color:#032a22 !important;font-weight:700 !important;border:0 !important;
+  box-shadow:0 8px 24px rgba(16,185,129,.35),inset 0 1px 0 rgba(255,255,255,.35) !important;
+  position:relative;overflow:hidden;
+  transition:transform .25s,box-shadow .25s,background-position .5s !important;
+}
+html body .btn-pri::after,html body .nav-cta::after,html body .career-btn-primary::after,
+html body .sub-btn::after,html body .sub-btn-teal::after,html body .prod-cta::after,html body .launch::after{
+  content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);animation:uSweep 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes uSweep{0%,55%{left:-70%}100%{left:130%}}
+html body .btn-pri:hover,html body .nav-cta:hover,html body .career-btn-primary:hover,html body .sub-btn:hover,
+html body .sub-btn-teal:hover,html body .prod-cta:hover,html body .launch:hover{
+  transform:translateY(-3px);background-position:100% 0 !important;
+  box-shadow:0 14px 34px rgba(16,185,129,.5),inset 0 1px 0 rgba(255,255,255,.4) !important}
+html body .btn-sec,html body .career-btn-ghost,html body .about-hero-actions .secondary,html body .cta-btns .btn-sec,
+html body .back,html body .mic-open-btn{
+  background:rgba(255,255,255,.08) !important;color:#fff !important;
+  border:1px solid rgba(255,255,255,.3) !important;backdrop-filter:blur(6px);
+}
+html body .btn-sec:hover,html body .career-btn-ghost:hover,html body .about-hero-actions .secondary:hover,
+html body .back:hover,html body .mic-open-btn:hover{
+  background:rgba(255,255,255,.18) !important;border-color:#6ee7b7 !important;transform:translateY(-3px)}
+
+/* ───────── page sections: rotating rich backgrounds ───────── */
+html body section,html body footer{position:relative;isolation:isolate;overflow:clip}
+html body section:not(.svc-section):not(.product-panel){
+  background:var(--u-g-ocean) !important;color:var(--u-ink) !important;border:0 !important;
+}
+html body section:not(.svc-section):not(.product-panel):nth-of-type(3n+2){background:var(--u-g-indigo) !important}
+html body section:not(.svc-section):not(.product-panel):nth-of-type(3n+3){background:var(--u-g-emerald) !important}
+html body section:not(.svc-section):not(.product-panel):nth-of-type(5n+4){background:var(--u-g-plum) !important}
+
+/* heroes */
+html body .hero,html body .page-hero,html body .career-hero,html body .svc-hero{
+  background:var(--u-g-hero) !important;
+  background-size:140% 140% !important;
+  animation:uHeroShift 18s ease-in-out infinite alternate;
+}
+@keyframes uHeroShift{0%{background-position:0% 30%}100%{background-position:100% 70%}}
+html body .svc-hero{border:1px solid rgba(255,255,255,.16) !important;border-radius:28px !important;overflow:clip}
+html body .hero{padding-bottom:70px}
+
+/* animated dot-grid + glow replace old pale decoration */
+html body section::before{
+  content:"" !important;position:absolute !important;inset:0 !important;z-index:-2 !important;pointer-events:none;opacity:.55 !important;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) !important;
+  background-size:46px 46px !important;
+  -webkit-mask-image:radial-gradient(ellipse 85% 85% at 50% 50%,#000 20%,transparent 100%) !important;
+  mask-image:radial-gradient(ellipse 85% 85% at 50% 50%,#000 20%,transparent 100%) !important;
+  animation:uGrid 28s linear infinite;
+  border:0 !important;width:auto !important;height:auto !important;box-shadow:none !important;border-radius:0 !important;
+  left:0 !important;right:0 !important;top:0 !important;bottom:0 !important;transform:none !important;
+}
+@keyframes uGrid{to{background-position:46px 46px,46px 46px}}
+html body section::after{
+  content:"" !important;position:absolute !important;z-index:-2 !important;pointer-events:none;
+  width:520px !important;height:520px !important;right:-160px !important;top:-180px !important;left:auto !important;bottom:auto !important;
+  border-radius:50% !important;border:1px solid rgba(255,255,255,.1) !important;
+  box-shadow:0 0 0 46px rgba(255,255,255,.025),0 0 0 100px rgba(255,255,255,.018) !important;
+  animation:uSpin 50s linear infinite;background:none !important;opacity:1 !important;
+}
+@keyframes uSpin{to{transform:rotate(360deg)}}
+html body .svc-hero::before,html body .svc-hero::after{display:none !important}
+
+/* floating blobs + shapes injected by theme-fx.js */
+.fx-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fx-bg i{position:absolute;display:block;will-change:transform}
+.fx-bg .o{border-radius:50%;filter:blur(70px);opacity:.5}
+.fx-bg .o1{width:420px;height:420px;left:-120px;top:10%;background:#14b8a6;animation:uDrift1 22s ease-in-out infinite alternate}
+.fx-bg .o2{width:480px;height:480px;right:-140px;bottom:-120px;background:#6366f1;animation:uDrift2 26s ease-in-out infinite alternate}
+.fx-bg .o3{width:300px;height:300px;left:45%;top:-100px;background:#22d3ee;opacity:.28;animation:uDrift3 30s ease-in-out infinite alternate}
+@keyframes uDrift1{to{transform:translate(160px,90px) scale(1.2)}}
+@keyframes uDrift2{to{transform:translate(-190px,-70px) scale(1.15)}}
+@keyframes uDrift3{to{transform:translate(-220px,120px) scale(.85)}}
+.fx-bg .s{border:2px solid rgba(255,255,255,.2);opacity:.9}
+.fx-bg .ring{width:90px;height:90px;border-radius:50%}
+.fx-bg .sq{width:56px;height:56px;border-radius:14px;border-color:rgba(110,231,183,.4)}
+.fx-bg .tri{width:0;height:0;border:0 !important;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:46px solid rgba(251,191,36,.25)}
+.fx-bg .plus{width:30px;height:30px;border:0 !important;background:
+   linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) center/100% 3px no-repeat,
+   linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) center/3px 100% no-repeat}
+.fx-bg .dot{width:12px;height:12px;border-radius:50%;border:0;background:#fbbf24;opacity:.6;box-shadow:0 0 18px #fbbf24}
+.fx-bg .p1{left:6%;top:18%;animation:uFloatA 9s ease-in-out infinite}
+.fx-bg .p2{right:9%;top:24%;animation:uFloatB 12s ease-in-out infinite}
+.fx-bg .p3{left:14%;bottom:12%;animation:uFloatB 11s ease-in-out infinite}
+.fx-bg .p4{right:16%;bottom:16%;animation:uFloatA 13s ease-in-out infinite}
+.fx-bg .p5{left:48%;top:10%;animation:uFloatB 10s ease-in-out infinite}
+.fx-bg .p6{left:30%;bottom:8%;animation:uFloatA 15s ease-in-out infinite}
+@keyframes uFloatA{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(90deg)}}
+@keyframes uFloatB{0%,100%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(22px) rotate(-120deg) scale(1.12)}}
+
+/* hero particle network canvas */
+.fx-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}
+
+/* section wave edge */
+.fx-wave{position:absolute;left:0;right:0;bottom:-1px;height:54px;z-index:0;pointer-events:none;line-height:0}
+.fx-wave svg{width:100%;height:100%;display:block}
+.fx-wave path{animation:uWave 9s ease-in-out infinite alternate}
+@keyframes uWave{to{transform:translateX(-4%)}}
+
+/* ───────── text blocks ───────── */
+html body .section-tag,html body .sec-tag-blue,html body .sec-tag-amber,html body .sec-tag-violet,html body .sec-tag-teal,
+html body .sec-tag-green,html body .story-tag,html body .cm-tag,html body .map-tag,html body .ph-tag,html body .career-eyebrow,
+html body .career-kicker,html body .svc-hero-tag,html body .product-kicker,html body .hero-pill{
+  color:#c9fbea !important;background:rgba(52,211,153,.14) !important;
+  border:1px solid rgba(110,231,183,.4) !important;border-radius:999px;
+  backdrop-filter:blur(6px);letter-spacing:1.4px;
+}
+html body .sec-tag-amber{color:#ffe9b0 !important;background:rgba(251,191,36,.14) !important;border-color:rgba(251,191,36,.45) !important}
+html body .sec-tag-violet{color:#e2dcff !important;background:rgba(167,139,250,.16) !important;border-color:rgba(167,139,250,.5) !important}
+html body .sec-tag-blue,html body .sec-tag-teal{color:#cdf6ff !important;background:rgba(56,213,240,.14) !important;border-color:rgba(56,213,240,.45) !important}
+html body .hero-pill-dot{background:#6ee7b7 !important;box-shadow:0 0 12px #34d399}
+html body .breadcrumb,html body .breadcrumb a,html body .svc-breadcrumb,html body .svc-breadcrumb a,html body .career-breadcrumb,html body .career-breadcrumb a{color:#b9d3db !important}
+html body .breadcrumb a:hover,html body .svc-breadcrumb a:hover{color:#6ee7b7 !important}
+html body .svc-breadcrumb .cur{color:#6ee7b7 !important}
+
+/* ───────── glass cards (everything card-like) ───────── */
+html body .srv-card,html body .prod-card,html body .tc,html body .c-it,html body .cf-wrap,html body .ac2,
+html body .val-card,html body .why-card,html body .g-card,html body .tool-card,html body .step-card,
+html body .qc-card,html body .map-info-card,html body .map-hours-card,html body .cf-outer,html body .career-value-card,
+html body .career-step,html body .career-cta-panel,html body .svc-feat-card,html body .svc-benefit,
+html body .svc-related-card,html body .sv-item,html body .info-item,html body .node,html body .hl-chip,
+html body .mf-chip,html body .ml-item,html body .fl-item,html body .sprint-board,html body .feat-img,
+html body .client-logo,html body .photo-note,html body .art-window,html body .art-float,html body .m-chip{
+  --mx:50%;--my:0%;
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my),rgba(110,231,183,.16),transparent 60%),
+    linear-gradient(160deg,rgba(255,255,255,.115),rgba(255,255,255,.045)) !important;
+  border:1px solid rgba(255,255,255,.17) !important;
+  box-shadow:0 18px 44px rgba(3,18,30,.28),inset 0 1px 0 rgba(255,255,255,.12) !important;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--u-ink) !important;
+}
+html body .srv-card:hover,html body .prod-card:hover,html body .tc:hover,html body .c-it:hover,html body .ac2:hover,
+html body .val-card:hover,html body .why-card:hover,html body .g-card:hover,html body .tool-card:hover,
+html body .step-card:hover,html body .qc-card:hover,html body .career-value-card:hover,html body .career-step:hover,
+html body .svc-feat-card:hover,html body .svc-benefit:hover,html body .svc-related-card:hover,html body .client-logo:hover{
+  transform:translateY(-8px) !important;
+  border-color:rgba(110,231,183,.7) !important;
+  box-shadow:0 26px 60px rgba(2,14,24,.45),0 0 0 1px rgba(110,231,183,.25),0 0 40px rgba(52,211,153,.18) !important;
+}
+/* white logo chips stay white so client logos stay readable */
+html body .client-logo{background:linear-gradient(160deg,#ffffff,#e9f4f8) !important;border-color:rgba(255,255,255,.6) !important}
+html body .client-logo .cl-chip{background:transparent !important}
+html body .client-logo:hover{background:#fff !important}
+html body .prod-card,html body .prod-finx,html body .prod-urban{background:
+    radial-gradient(420px circle at var(--mx) var(--my),rgba(110,231,183,.16),transparent 60%),
+    linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.045)) !important}
+html body .prod-logo{background:#fff !important;border:0 !important;border-radius:14px}
+
+/* text inside cards */
+html body .srv-card h3,html body .prod-card h3,html body .val-card h3,html body .why-card h3,html body .step-card h3,
+html body .tool-name,html body .t-name,html body .feat-item h4,html body .ps h4,html body .c-it a,html body .c-it address,
+html body .ii-value,html body .qc-value,html body .mic-name,html body .career-value-card h3,html body .career-step h3,
+html body .svc-feat-card h3,html body .svc-related-card h3,html body .sv-item strong,html body .hours-day,
+html body .ml-item strong,html body .g-card h3{color:#fff !important}
+html body .srv-card p,html body .prod-desc,html body .prod-feats li,html body .tc>p,html body .feat-item p,html body .ps p,
+html body .c-it h4,html body .ii-label,html body .qc-label,html body .qc-hint,html body .mic-label,html body .mic-addr,
+html body .tool-cat,html body .hours-time,html body .step-phase,html body .sv-item span,html body .ml-item span,
+html body .ac2 p,html body .val-card p,html body .why-card p,html body .g-card p,html body .photo-note span,
+html body .svc-feat-card p,html body .svc-benefit,html body .svc-related-card p,html body .career-value-card p,html body .career-step p{color:var(--u-muted) !important}
+html body .prod-tag,html body .step-duration,html body .g-stat,html body .cv-number{color:#6ee7b7 !important}
+html body .prod-badge,html body .del-chip,html body .svc-chip,html body .hl-chip,html body .mf-chip{
+  color:#d9fff1 !important;background:rgba(52,211,153,.14) !important;border:1px solid rgba(110,231,183,.35) !important}
+html body .prod-divider{border-color:rgba(255,255,255,.14) !important}
+html body .prod-feats li::before{color:#6ee7b7 !important}
+html body .t-stars,html body .t-star{color:#fbbf24 !important}
+html body .t-av{background:linear-gradient(135deg,#10b981,#0ea5e9) !important;color:#fff !important}
+html body .t-auth{border-color:rgba(255,255,255,.14) !important}
+
+/* icons — colourful chips */
+html body .sc-ico,html body .c-ico,html body .ac2-ico,html body .val-ico,html body .why-ico,html body .g-ico,html body .tool-ico,
+html body .qc-ico,html body .ii-ico,html body .mic-ico,html body .cv-icon,html body .sv-ico,html body .stat-ico,html body .fl-chk,
+html body .feat-check,html body .fi,html body .ck,html body .ri,html body .go,html body .sc-arr,html body .svc-hero-icon,html body .node-ico{
+  background:linear-gradient(135deg,rgba(52,211,153,.3),rgba(56,213,240,.22)) !important;
+  border:1px solid rgba(110,231,183,.45) !important;color:#d9fff1 !important;
+  box-shadow:0 8px 20px rgba(3,18,30,.25);
+}
+html body .srv-card:hover .sc-ico,html body .val-card:hover .val-ico,html body .why-card:hover .why-ico,
+html body .tool-card:hover .tool-ico,html body .g-card:hover .g-ico,html body .svc-feat-card:hover .fi{
+  animation:uPop .7s ease both}
+@keyframes uPop{40%{transform:scale(1.18) rotate(-6deg)}100%{transform:scale(1) rotate(0)}}
+html body .sc-arr{color:#fff !important}
+
+/* process steps / lines */
+html body .step-num,html body .ps-num,html body .ml-num{
+  background:linear-gradient(135deg,#10b981,#0ea5e9) !important;color:#042f2a !important;border:0 !important;
+  box-shadow:0 0 0 6px rgba(52,211,153,.18),0 10px 24px rgba(16,185,129,.35) !important;font-weight:800}
+html body .step-line,html body .proc-steps::before,html body .node-line{background:linear-gradient(180deg,#34d399,rgba(56,213,240,.2)) !important;opacity:1 !important}
+html body .proc-steps::before{background:linear-gradient(90deg,transparent,#34d399,#38d5f0,transparent) !important}
+html body .sprint-bar{background:linear-gradient(90deg,#34d399,#38d5f0) !important}
+html body .sprint-bar-wrap{background:rgba(255,255,255,.12) !important}
+html body .node.active{background:rgba(52,211,153,.22) !important;border-color:#6ee7b7 !important;color:#fff !important}
+
+/* stats row */
+html body .stats-row{background:linear-gradient(100deg,#0f5a58,#1c3f86,#0f5a58) !important;background-size:200% 100% !important;animation:uBar 18s linear infinite}
+html body .stat-num,html body .stat-num span{color:#fff !important;text-shadow:0 4px 24px rgba(56,213,240,.45)}
+html body .stat-lbl{color:#cfe6ec !important}
+html body .stat-it{border-color:rgba(255,255,255,.2) !important}
+
+/* ticker + marquee */
+html body .ticker-wrap{background:linear-gradient(90deg,#8a5a10,#b3730f,#8a5a10) !important;border-color:rgba(255,255,255,.15) !important}
+html body .ticker-item{color:#fff3d6 !important}
+html body .marquee-sec,html body .m-chip{color:#e3f1f4 !important}
+
+/* hero extras */
+html body .hero h1,html body .page-hero h1,html body .career-hero h1,html body .svc-hero h1{
+  color:#fff !important;text-shadow:0 6px 34px rgba(3,18,30,.4)}
+html body .hero-glow1{background:radial-gradient(circle,rgba(56,213,240,.35),transparent 65%) !important;animation:uDrift1 20s ease-in-out infinite alternate}
+html body .hero-glow2{background:radial-gradient(circle,rgba(167,139,250,.35),transparent 65%) !important;animation:uDrift2 24s ease-in-out infinite alternate}
+html body .trust-logos span,html body .trust-logos a{
+  color:#e3f1f4 !important;background:rgba(255,255,255,.09) !important;border:1px solid rgba(255,255,255,.2) !important;
+  transition:transform .25s,background .25s}
+html body .trust-logos span:hover{transform:translateY(-3px);background:rgba(52,211,153,.2) !important}
+html body .hero-trust-label{color:#cfe3ea !important}
+html body .about-hero-photo,html body .story-photo,html body .art-window{
+  border:1px solid rgba(255,255,255,.22) !important;box-shadow:0 30px 70px rgba(2,14,24,.5),0 0 0 8px rgba(255,255,255,.04) !important}
+html body .about-hero-photo img,html body .story-photo img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+html body .about-hero-photo:hover img,html body .story-photo:hover img{transform:scale(1.06)}
+html body .photo-note{color:#fff !important}
+html body .about-hero-photo,html body .hero-pill,html body .art-float{animation:uFloatSoft 7s ease-in-out infinite}
+@keyframes uFloatSoft{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* canvas mock + feature list (home) */
+html body .feat-check,html body .fl-chk{color:#6ee7b7 !important}
+
+/* careers dark band + cta */
+html body .career-dark-band{background:var(--u-g-indigo) !important}
+html body .career-orbit,html body .orbit-one,html body .orbit-two{border-color:rgba(255,255,255,.18) !important}
+html body .career-round-link{background:rgba(255,255,255,.1) !important;color:#fff !important;border:1px solid rgba(255,255,255,.3) !important}
+html body .art-code,html body .art-terminal{background:rgba(7,28,44,.75) !important;color:#b8f5dc !important}
+html body .art-glow{background:radial-gradient(circle,rgba(52,211,153,.45),transparent 65%) !important}
+html body .live-dot{background:#34d399 !important;box-shadow:0 0 12px #34d399}
+
+/* service detail pages: sections become glass panels */
+html body.svc-page{background:linear-gradient(180deg,#123a52 0%,#17406a 45%,#0f4a52 100%) fixed !important}
+html body .svc-wrap{position:relative}
+html body .svc-section{
+  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04)) !important;
+  border:1px solid rgba(255,255,255,.17) !important;border-radius:24px !important;
+  box-shadow:0 22px 56px rgba(3,18,30,.3),inset 0 1px 0 rgba(255,255,255,.1) !important;
+  backdrop-filter:blur(10px);color:var(--u-ink) !important;overflow:clip;
+}
+html body .svc-section::before,html body .svc-section::after{display:none !important}
+html body .svc-h2{color:#fff !important}
+html body .svc-faq details{background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.17) !important;border-radius:14px}
+html body .svc-faq summary{color:#fff !important}
+html body .svc-faq details[open]{border-color:#6ee7b7 !important;background:rgba(52,211,153,.1) !important}
+html body .svc-faq p{color:var(--u-muted) !important}
+html body .svc-cta{background:linear-gradient(120deg,rgba(16,185,129,.28),rgba(56,98,213,.3)) !important}
+html body .svc-feat-card .fi{font-size:22px}
+html body .svc-chip{border-radius:999px}
+
+/* ───────── forms ───────── */
+html body input,html body textarea,html body select{
+  background:rgba(8,32,48,.55) !important;color:#fff !important;
+  border:1px solid rgba(255,255,255,.24) !important;border-radius:12px !important;
+}
+html body input::placeholder,html body textarea::placeholder{color:#8fb0bb !important}
+html body input:focus,html body textarea:focus,html body select:focus{
+  border-color:#6ee7b7 !important;box-shadow:0 0 0 4px rgba(52,211,153,.2),0 0 24px rgba(52,211,153,.2) !important;outline:0 !important;background:rgba(8,32,48,.75) !important}
+html body label,html body .fg label{color:#d6e7ec !important}
+html body select option{background:#12384f;color:#fff}
+html body .form-note,html body .cf-sub{color:#a9c4cd !important}
+html body .map-frame-wrap{border:1px solid rgba(255,255,255,.2) !important;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(2,14,24,.4)}
+html body .hours-row{border-color:rgba(255,255,255,.12) !important}
+html body .open{color:#6ee7b7 !important}html body .closed{color:#fca5a5 !important}
+html body .soc-btn{background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.25) !important;color:#fff !important}
+html body .soc-btn:hover{transform:translateY(-5px) scale(1.06);background:rgba(52,211,153,.25) !important;border-color:#6ee7b7 !important}
+html body .wa-cta{background:linear-gradient(120deg,#16a34a,#10b981) !important;color:#fff !important}
+
+/* ───────── CTA bands ───────── */
+html body .about-cta,html body .process-cta,html body .career-cta{
+  background:
+    radial-gradient(ellipse 60% 90% at 20% 0%,rgba(52,211,153,.32),transparent 60%),
+    radial-gradient(ellipse 60% 90% at 90% 100%,rgba(99,102,241,.4),transparent 60%),
+    linear-gradient(135deg,#145161,#1d3f86) !important}
+
+/* ───────── footer ───────── */
+html body footer,html body .footer{
+  background:
+    radial-gradient(ellipse 50% 80% at 10% 0%,rgba(52,211,153,.2),transparent 60%),
+    radial-gradient(ellipse 50% 80% at 95% 100%,rgba(99,102,241,.25),transparent 60%),
+    linear-gradient(160deg,#0e2f44,#12304f 55%,#0d3a45) !important;
+  color:#d6e7ec !important;border-top:1px solid rgba(255,255,255,.14) !important}
+html body footer::before,html body footer::after{display:none !important}
+html body .fc h5{color:#fff !important;letter-spacing:1.4px}
+html body .fc li a,html body .foot-tag{color:#b6cbd3 !important}
+html body .fc li a:hover{color:#6ee7b7 !important;padding-left:6px}
+html body .foot-bot{border-color:rgba(255,255,255,.16) !important;color:#9cb8c1 !important}
+html body .foot-soc a{background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.2) !important;color:#fff !important}
+html body .foot-soc a:hover{background:#10b981 !important;transform:translateY(-4px)}
+html body .wa-float,html body .wa-btn.wa-float{background:linear-gradient(135deg,#22c55e,#10b981) !important;box-shadow:0 10px 30px rgba(16,185,129,.5) !important;animation:uPulse 2.4s infinite}
+@keyframes uPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6),0 10px 30px rgba(16,185,129,.5)}70%{box-shadow:0 0 0 18px rgba(52,211,153,0),0 10px 30px rgba(16,185,129,.5)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0),0 10px 30px rgba(16,185,129,.5)}}
+
+/* ───────── product landing pages ───────── */
+html body .product-page{
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 10%,rgba(56,213,240,.3),transparent 60%),
+    radial-gradient(ellipse 60% 60% at 85% 90%,rgba(139,92,246,.35),transparent 60%),
+    linear-gradient(150deg,#15405a,#1a3470 60%,#0f4a52) !important;position:relative;overflow:clip}
+html body .product-panel{
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05)) !important;
+  border:1px solid rgba(255,255,255,.22) !important;backdrop-filter:blur(14px);
+  box-shadow:0 34px 80px rgba(2,14,24,.5) !important;animation:uRise .9s cubic-bezier(.16,1,.3,1) both}
+html body .product-panel h1{color:#fff !important}
+html body .product-panel p{color:var(--u-muted) !important}
+html body .product-logo{background:#fff;border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+html body .product-panel::before,html body .product-panel::after{display:none !important}
+@keyframes uRise{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ───────── scroll progress + cursor glow + reveal polish ───────── */
+#u-progress{position:fixed;left:0;top:0;height:4px;width:0;z-index:99999;pointer-events:none;
+  background:linear-gradient(90deg,#34d399,#38d5f0,#a78bfa);box-shadow:0 0 14px rgba(56,213,240,.7)}
+#u-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(110,231,183,.14),transparent 62%);opacity:0;transition:opacity .4s;mix-blend-mode:screen}
+#u-glow.on{opacity:1}
+[data-reveal]{transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1) !important}
+html body h1,html body h2{letter-spacing:-.02em}
+html body .s-title,html body .sec-title,html body .cm-title,html body .map-title,html body .story-title{
+  position:relative}
+html body .section-header,html body .sh,html body .sec-header,html body .ctr{position:relative}
+
+@media(max-width:720px){
+  .fx-bg .o{filter:blur(50px)}
+  .fx-bg .o1,.fx-bg .o2{width:280px;height:280px}
+  .fx-bg .s{display:none}
+  #u-glow{display:none}
+  html body .svc-hero{border-radius:20px !important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body *,html body *::before,html body *::after{animation:none !important}
+  .fx-canvas,#u-glow{display:none}
+}
+
+/* ───────── specificity boosters (beat older !important rules) ───────── */
+html body section[class] .s-title,html body section[class] .sec-title,html body section[class] h2,html body section[class] h3,
+html body section[class] h4{color:#fff !important}
+html body section[class] .sd,html body section[class] .sec-desc,html body section[class] .c-info-p,html body section[class] p,
+html body section[class] .ctr-p{color:var(--u-muted) !important}
+html body section[class] .s-title em,html body section[class] .sec-title em,html body section[class] h1 em,html body section[class] h2 em{
+  color:transparent !important;text-shadow:none !important;-webkit-text-fill-color:transparent;
+  background:linear-gradient(100deg,#6ee7b7 0%,#38d5f0 50%,#c4b5fd 100%);background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;animation:uShine 6s linear infinite}
+html body .hero h1 em,html body .svc-hero h1 em,html body .page-hero h1 em{text-shadow:none !important}
+html body section[class] .section-tag,html body section[class] .srv-grid-label{color:#c9fbea !important;background:rgba(52,211,153,.14) !important;border:1px solid rgba(110,231,183,.4) !important}
+html body .srv-grid-label{background:none !important;border:0 !important;color:#6ee7b7 !important}
+html body section[class] .prod-card h3,html body section[class] .srv-card h3,html body section[class] .feat-item h4,html body section[class] .ps h4,
+html body section[class] .t-name{color:#fff !important}
+html body section[class] .prod-desc,html body section[class] .prod-feats li,html body section[class] .feat-item p,html body section[class] .ps p,
+html body section[class] .tc>p,html body section[class] .srv-card p,html body section[class] .c-it h4{color:var(--u-muted) !important}
+html body section[class] .c-it a,html body section[class] .c-it address{color:#fff !important}
+html body section[class] .prod-tag,html body section[class] .prod-badge{color:#6ee7b7 !important}
+html body section[class] .prod-badge{background:rgba(52,211,153,.14) !important;border-color:rgba(110,231,183,.4) !important}
+html body section[class] .prod-cta{color:#032a22 !important}
+html body .srv-more,html body .srv-more a,html body a.srv-more{background:rgba(255,255,255,.12) !important;color:#fff !important;border:1px solid rgba(255,255,255,.3) !important;box-shadow:none !important}
+html body .ps-num{background:linear-gradient(135deg,#10b981,#0ea5e9) !important;color:#042f2a !important}
+html body section[class] .ps:hover .ps-num{transform:scale(1.12)}
+html body .feat-img,html body .canvas-mock{color:#fff !important}
+html body .node{color:#e9f3f6 !important}
+html body .cf-wrap input,html body .cf-wrap textarea,html body .cf-wrap select{background:rgba(8,32,48,.55) !important;color:#fff !important}
+html body .about-cards .ac2 h4,html body .ac2 h4{color:#fff !important}
+html body .hero{background:
+  radial-gradient(ellipse 80% 60% at 15% 0%,rgba(56,213,240,.38),transparent 60%),
+  radial-gradient(ellipse 70% 60% at 90% 20%,rgba(139,92,246,.38),transparent 60%),
+  radial-gradient(ellipse 70% 70% at 50% 110%,rgba(52,211,153,.32),transparent 60%),
+  linear-gradient(160deg,#1a4d6b 0%,#1f3f86 55%,#126068 100%) !important;background-size:140% 140% !important}
+html body .hero::before{opacity:.8 !important}
+html body .client-logo,html body .client-logo *{color:#1d3b4f !important}
+html body .client-grid .client-logo{background:#fff !important}
+
+/* ───────── home: leftover pale blocks ───────── */
+html body section.about-sec .s-title,html body section.about-sec h2,html body section.about-sec .s-title em{color:#fff !important}
+html body section.about-sec .s-title em{color:transparent !important}
+html body section.about-sec .sd,html body section.about-sec p{color:var(--u-muted) !important}
+html body section.about-sec .ac2,html body .about-sec .ac2{
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(110,231,183,.16),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05)) !important;
+  border:1px solid rgba(255,255,255,.2) !important;box-shadow:0 18px 44px rgba(3,18,30,.28) !important}
+html body .ac2 *,html body .ac2-ico{background:none !important;box-shadow:none !important;color:#fff !important}
+html body .ac2 [class*="num"],html body .ac2 b,html body .ac2 strong{color:#fff !important;font-size:1.15em}
+html body .ac2 p,html body .ac2 span:not(.ac2-ico){color:#cfe3ea !important}
+html body .fl-item,html body .about-sec .fl-item{background:rgba(255,255,255,.1) !important;color:#fff !important;border:1px solid rgba(255,255,255,.2) !important}
+html body .fl-chk{color:#6ee7b7 !important;background:none !important;border:0 !important;box-shadow:none !important}
+html body .canvas-mock>div[style*="margin-top"]{background:rgba(52,211,153,.2) !important;color:#d9fff1 !important;border:1px solid rgba(110,231,183,.4) !important}
+html body .prod-cta{filter:none !important;opacity:1 !important;color:#032a22 !important}
+html body .prod-cta *{color:#032a22 !important}
+html body .testi-sec .tc>p{color:#d6e7ec !important}
+html body .cl-chip{color:#1d3b4f !important}
+
+/* ───────── contact + service page fixes ───────── */
+html body section.quick-band,html body .quick-band{background:linear-gradient(100deg,#0f5a58,#1c3f86,#0f5a58) !important}
+html body .qc-card,html body .qc-card *{color:#fff !important}
+html body .qc-label,html body .qc-hint{color:#cfe3ea !important}
+html body .cf-title,html body .cf-outer h3,html body .cf-outer h2,html body .cm-title,html body .map-title{color:#fff !important}
+html body .cf-outer,html body .cm-grid .cf-outer{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05)) !important}
+html body .cf-outer input,html body .cf-outer textarea,html body .cf-outer select,html body .form-body input,html body .form-body textarea,html body .form-body select,
+html body .fg input,html body .fg textarea,html body .fg select{background:rgba(8,32,48,.6) !important;color:#fff !important;border:1px solid rgba(255,255,255,.26) !important}
+html body .info-item,html body .info-item *{color:#fff !important}
+html body .ii-label{color:#b6cbd3 !important}
+html body .map-info-card *,html body .map-hours-card *{color:#e9f3f6 !important}
+html body .mic-label,html body .hours-label{color:#6ee7b7 !important}
+html body .mic-open-btn{color:#fff !important}
+html body.svc-page{background:linear-gradient(180deg,#14425e 0%,#1b3f7a 45%,#125a5f 100%) fixed !important}
+html body .svc-section{background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.07)) !important}
+html body .svc-feat-card,html body .svc-benefit,html body .svc-faq details{background:rgba(255,255,255,.1) !important}
+html body .svc-section p,html body .svc-lead{color:#d3e4ea !important}
+html body .svc-chip{background:rgba(52,211,153,.14) !important;color:#d9fff1 !important}
+html body .svc-page #navbar{background:rgba(14,48,68,.9) !important}
+html body .svc-page .ann-bar{position:relative}
+
+/* ───────── final specificity pass ───────── */
+html body.svc-page section.svc-section:nth-child(n){
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.07)) !important;
+  border:1px solid rgba(255,255,255,.2) !important}
+html body.svc-page section.svc-section:nth-child(n) .svc-feat-card,
+html body.svc-page section.svc-section:nth-child(n) .svc-benefit{background:rgba(255,255,255,.1) !important;border-color:rgba(255,255,255,.2) !important}
+html body.svc-page .svc-wrap,html body.svc-page main{background:transparent !important}
+html body.svc-page section.svc-section:nth-child(n)::after{display:none !important}
+html body section[class] .cm-title,html body section[class] .cf-title,html body section[class] .map-title,
+html body section[class] .cf-outer h3,html body section[class] .qc-value,html body section[class] .ii-value{color:#fff !important}
+html body section[class] .cm-title em{color:transparent !important}
+html body section[class] .cm-desc,html body section[class] .cf-sub,html body section[class] .map-desc{color:#c3d8df !important}
+html body section[class] .qc-label,html body section[class] .ii-label,html body section[class] .cm-tag{color:#6ee7b7 !important}
+html body section[class] .qc-hint{color:#c3d8df !important}
+html body section[class] .cf-outer{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06)) !important;border:1px solid rgba(255,255,255,.22) !important}
+html body section[class] .cf-outer::before{background:linear-gradient(90deg,#34d399,#38d5f0,#a78bfa) !important}
+html body section[class] .fg label,html body section[class] .cf-outer label{color:#d6e7ec !important}
+html body section[class] .fg input,html body section[class] .fg select,html body section[class] .fg textarea{
+  background:rgba(8,32,48,.6) !important;color:#fff !important;border:1px solid rgba(255,255,255,.28) !important}
+html body section[class] .info-item{background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.2) !important}
+html body section[class] .mic-name,html body section[class] .mic-addr,html body section[class] .hours-day,html body section[class] .hours-time{color:#e9f3f6 !important}
+html body section[class] .map-info-card,html body section[class] .map-hours-card{background:rgba(255,255,255,.1) !important}
+html body section[class] .about-hero-copy p,html body section[class] .story-intro p,html body section[class] .story-body{color:#cfe3ea !important}
+html body section[class] .story-title,html body section[class] .sec-title,html body section[class] .sec-title-teal,html body section[class] .sec-title-amber,html body section[class] .sec-title-green{color:#fff !important}
+
+html{background:#123b52 !important}
+html body.svc-page{background:linear-gradient(180deg,#14425e 0%,#1b3f7a 50%,#125a5f 100%) !important;min-height:100vh}
+html body.svc-page .svc-wrap,html body.svc-page .svc-wrap *:not(.svc-section):not(.svc-feat-card):not(.svc-benefit):not(.svc-hero){--x:0}
+html body.svc-page section.svc-section:nth-child(n){background-color:rgba(20,60,92,.55) !important;
+  background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06)) !important}
+html body .sprint-board,html body .sprint-board *{color:#e9f3f6 !important}
+html body .sprint-board{background:rgba(255,255,255,.1) !important}
+html body .sprint-row .sprint-label{color:#cfe3ea !important}
+html body .g-ico,html body .g-card .g-ico{background:linear-gradient(135deg,rgba(52,211,153,.35),rgba(56,213,240,.25)) !important}
+html body .method-visual,html body .method-visual>*{background-color:transparent !important}
+html body .sprint-board{background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.22) !important;border-radius:18px}
+html body .sprint-board *{background-color:transparent}
+html body .sprint-bar{background:linear-gradient(90deg,#34d399,#38d5f0) !important}
+html body .sprint-title,html body .sprint-board [class*="title"]{color:#6ee7b7 !important}
+html body .g-ico{width:auto !important;border-radius:14px !important}
+
+/* ── fixes: Core capabilities label + Explore all services button ── */
+html body section[class] p.srv-grid-label,html body p.srv-grid-label{
+  display:block !important;width:auto !important;background:none !important;border:0 !important;box-shadow:none !important;
+  padding:0 !important;margin:0 0 18px !important;color:#6ee7b7 !important;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+html body .srv-more{background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.35) !important;color:#fff !important}
+html body .srv-more>summary,html body .srv-more>summary:hover,html body .srv-more>summary:focus,html body .srv-more>summary:active,
+html body .srv-more[open]>summary{
+  background:transparent !important;border-color:transparent !important;color:#fff !important;box-shadow:none !important;outline:0}
+html body .srv-more>summary span,html body .srv-more>summary:hover span{color:#6ee7b7 !important}
+html body .srv-more:hover{background:rgba(255,255,255,.2) !important;border-color:#6ee7b7 !important}
+html body section[class] details.srv-more>summary,html body section[class] details.srv-more>summary:hover,
+html body section[class] details.srv-more:hover>summary,html body section[class] details.srv-more[open]>summary{
+  color:#fff !important;-webkit-text-fill-color:#fff !important;background:transparent !important;opacity:1 !important}
+html body section[class] details.srv-more>summary span,html body section[class] details.srv-more:hover>summary span{color:#6ee7b7 !important;-webkit-text-fill-color:#6ee7b7 !important}
+
+/* ── Home "About Us" section: force readable colours ── */
+html body section#about.about-sec .s-title{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body section#about.about-sec .s-title em{color:transparent !important;-webkit-text-fill-color:transparent !important}
+html body section#about.about-sec p.sd{color:#d3e4ea !important;-webkit-text-fill-color:#d3e4ea !important;opacity:1 !important}
+html body section#about.about-sec .section-tag{color:#c9fbea !important;-webkit-text-fill-color:#c9fbea !important}
+html body section#about.about-sec .fl-item{background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.25) !important;
+  color:#fff !important;-webkit-text-fill-color:#fff !important;box-shadow:none !important}
+html body section#about.about-sec .fl-chk{background:rgba(52,211,153,.25) !important;color:#6ee7b7 !important;-webkit-text-fill-color:#6ee7b7 !important;border:1px solid rgba(110,231,183,.5) !important}
+html body section#about.about-sec .ac2{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06)) !important;border:1px solid rgba(255,255,255,.25) !important}
+html body section#about.about-sec .ac2 .ac2-ico{display:block;background:none !important;border:0 !important;font-size:30px;margin-bottom:8px;-webkit-text-fill-color:initial}
+html body section#about.about-sec .ac2 strong{display:block;color:#fff !important;-webkit-text-fill-color:#fff !important;font-size:34px;font-weight:800;text-shadow:0 4px 20px rgba(56,213,240,.4)}
+html body section#about.about-sec .ac2 p{color:#cfe3ea !important;-webkit-text-fill-color:#cfe3ea !important;text-transform:uppercase;letter-spacing:1px;font-size:12px;font-weight:700}
+
+/* ── last contrast fixes ── */
+html body section[class] .qc-card .qc-value,html body section.quick-band .qc-value{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body section[class] .qc-card .qc-label,html body section.quick-band .qc-label{color:#6ee7b7 !important;-webkit-text-fill-color:#6ee7b7 !important}
+html body section[class] .qc-card .qc-hint,html body section.quick-band .qc-hint{color:#cfe3ea !important;-webkit-text-fill-color:#cfe3ea !important}
+html body section[class] .photo-note strong,html body .photo-note strong{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body section[class] .photo-note,html body section[class] .photo-note span{color:#d6e7ec !important}
+html body section[class] .sprint-board>div:first-child,html body section[class] .method-visual div[style*="color"]{color:#6ee7b7 !important}
+html body .quick-band .qc-card .qc-value{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body .quick-band .qc-card .qc-label{color:#6ee7b7 !important;-webkit-text-fill-color:#6ee7b7 !important}
+html body .quick-band .qc-card .qc-hint{color:#cfe3ea !important;-webkit-text-fill-color:#cfe3ea !important}
+html body .quick-band{background:linear-gradient(100deg,#0f5a58,#1c3f86,#0f5a58) !important}
+
+/* ── service pages: "Learn more" link, related cards, CTA, footer ── */
+html body .svc-related-card .go,html body .svc-related-card span.go,html body a.svc-related-card .go{
+  display:inline-flex !important;align-items:center;width:auto !important;height:auto !important;flex:0 0 auto;align-self:flex-start;
+  background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin-top:auto;
+  color:#6ee7b7 !important;-webkit-text-fill-color:#6ee7b7 !important;font-size:13px;font-weight:700}
+html body .svc-related-card:hover .go{color:#fff !important;-webkit-text-fill-color:#fff !important;letter-spacing:.3px}
+html body.svc-page .svc-related-card{
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.07)) !important;
+  border:1px solid rgba(255,255,255,.22) !important;display:flex;flex-direction:column;align-items:flex-start}
+html body.svc-page .svc-related-card h5{color:#fff !important}
+html body.svc-page .svc-related-card:hover{border-color:#6ee7b7 !important}
+html body.svc-page .svc-cta{
+  background:radial-gradient(ellipse 60% 100% at 15% 0%,rgba(52,211,153,.3),transparent 60%),
+             radial-gradient(ellipse 60% 100% at 95% 100%,rgba(99,102,241,.4),transparent 60%),
+             linear-gradient(135deg,#14566a,#1f3f86) !important;
+  border:1px solid rgba(255,255,255,.22) !important}
+html body.svc-page .svc-cta h3{color:#fff !important}
+html body.svc-page .svc-cta p{color:#d3e4ea !important}
+html body.svc-page .svc-cta .btn-sec{background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.35) !important;color:#fff !important}
+html body.svc-page footer,html body.svc-page .footer{
+  background:radial-gradient(ellipse 50% 80% at 10% 0%,rgba(52,211,153,.2),transparent 60%),
+             radial-gradient(ellipse 50% 80% at 95% 100%,rgba(99,102,241,.28),transparent 60%),
+             linear-gradient(160deg,#14405a,#1a3a73 55%,#125158) !important}
+
+/* ── Process page: Typical Sprint Breakdown card ── */
+html body .method-visual{
+  background:linear-gradient(160deg,rgba(14,48,72,.82),rgba(22,52,104,.72)) !important;
+  border:1px solid rgba(255,255,255,.22) !important;border-radius:22px !important;
+  box-shadow:0 26px 60px rgba(2,14,24,.45),inset 0 1px 0 rgba(255,255,255,.14) !important;
+  backdrop-filter:blur(12px)}
+html body .method-visual::before{background:linear-gradient(90deg,#34d399,#38d5f0,#a78bfa) !important}
+html body .method-visual>div:first-child{color:#6ee7b7 !important;-webkit-text-fill-color:#6ee7b7 !important}
+html body .method-visual .sprint-board{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important}
+html body .method-visual .sprint-label{color:#e3f1f4 !important;-webkit-text-fill-color:#e3f1f4 !important}
+html body .method-visual .sprint-pct{color:#6ee7b7 !important;-webkit-text-fill-color:#6ee7b7 !important}
+html body .method-visual .sprint-bar-wrap{background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.18) !important}
+html body .method-visual .sprint-bar{color:#04332a !important;-webkit-text-fill-color:#04332a !important;font-weight:700;
+  background:linear-gradient(90deg,#34d399,#38d5f0) !important;box-shadow:0 0 14px rgba(52,211,153,.45)}
+html body .method-visual .mf-chip{background:rgba(52,211,153,.16) !important;border:1px solid rgba(110,231,183,.45) !important;
+  color:#e3fff6 !important;-webkit-text-fill-color:#e3fff6 !important;font-weight:600}
+html body .method-visual .mf-chip:hover{background:rgba(52,211,153,.3) !important;transform:translateY(-2px)}
+html body .method-visual .sprint-bar{min-width:86px;white-space:nowrap}
+
+/* ── contact: phone/email links readable ── */
+html body .info-item .ii-value a,html body .info-item a,html body .ii-value a,html body .qc-value a,html body .mic-addr a{
+  color:#fff !important;-webkit-text-fill-color:#fff !important;font-weight:600}
+html body .info-item .ii-value a:hover,html body .ii-value a:hover{color:#6ee7b7 !important;-webkit-text-fill-color:#6ee7b7 !important}
+html body .info-item .ii-ico{font-size:20px}
+
+/* keep decorative layers out of layout flow everywhere (fixes tall hero on mobile) */
+html body .fx-canvas,html body .fx-bg{position:absolute !important;left:0 !important;top:0 !important;right:0 !important;bottom:0 !important;
+  width:100% !important;height:100% !important;grid-area:auto !important;margin:0 !important;pointer-events:none !important}
+html body .svc-hero>*:not(.fx-canvas):not(.fx-bg){position:relative;z-index:1}
+html body .svc-hero .svc-glow1,html body .svc-hero .svc-glow2{position:absolute;z-index:0}
+html body .svc-hero{overflow:hidden !important}
+/* mobile polish */
+@media(max-width:720px){
+  html body .svc-hero{padding:28px 20px !important}
+  html body .hero-trust .trust-logos{justify-content:center}
+  html body .wa-float{right:14px !important;bottom:14px !important;width:52px !important;height:52px !important}
+  html body .stats-inner{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ── floating Call button (bottom-left, mirrors WhatsApp on bottom-right) ── */
+.call-float{
+  position:fixed;left:24px;bottom:24px;z-index:9998;width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#fff !important;text-decoration:none;
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);
+  box-shadow:0 10px 30px rgba(14,165,233,.5);animation:uPulseCall 2.4s infinite;
+  transition:transform .25s,box-shadow .25s}
+.call-float:hover{transform:scale(1.1) rotate(-8deg);box-shadow:0 14px 36px rgba(99,102,241,.6)}
+.call-float svg{width:26px;height:26px;animation:uRing 3.2s ease-in-out infinite;transform-origin:50% 50%}
+.call-float .call-tip{position:absolute;left:68px;top:50%;transform:translateY(-50%) translateX(-6px);opacity:0;pointer-events:none;
+  white-space:nowrap;background:rgba(12,42,60,.95);color:#fff;font:600 13px/1 'Inter',sans-serif;padding:9px 13px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.2);transition:opacity .25s,transform .25s}
+.call-float:hover .call-tip{opacity:1;transform:translateY(-50%)}
+@keyframes uPulseCall{0%{box-shadow:0 0 0 0 rgba(56,189,248,.6),0 10px 30px rgba(14,165,233,.5)}70%{box-shadow:0 0 0 18px rgba(56,189,248,0),0 10px 30px rgba(14,165,233,.5)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0),0 10px 30px rgba(14,165,233,.5)}}
+@keyframes uRing{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-16deg)}78%{transform:rotate(14deg)}82%{transform:rotate(-12deg)}86%{transform:rotate(10deg)}90%{transform:rotate(0)}}
+/* WhatsApp: same size + same offsets as Call, mirrored on the right */
+html body .wa-float{right:24px !important;bottom:24px !important;left:auto !important;width:56px !important;height:56px !important;z-index:9998}
+@media(max-width:720px){
+  .call-float{left:14px;bottom:14px;width:52px;height:52px}
+  .call-float svg{width:24px;height:24px}
+  .call-float .call-tip{display:none}
+  html body .wa-float{right:14px !important;bottom:14px !important;width:52px !important;height:52px !important}
+}
+@media(prefers-reduced-motion:reduce){.call-float,.call-float svg{animation:none !important}}

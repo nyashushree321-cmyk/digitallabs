@@ -1,0 +1,138 @@
+/* Index page readability fixes: loaded last to override earlier low-contrast colors. */
+/* Services section action on the pale background */
+.srv-sec .srv-more > summary,
+.srv-sec .srv-more > summary:focus,
+.srv-sec .srv-more > summary:hover {
+  color: #145b43 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #145b43 !important;
+}
+.srv-sec .srv-more > summary span {
+  color: #07875b !important;
+  -webkit-text-fill-color: #07875b !important;
+}
+
+/* Why Digital Panda Labs: dark green section needs light text */
+.feat-sec,
+.feat-sec p,
+.feat-sec .sd,
+.feat-sec .feat-item p {
+  color: #d5e9dc !important;
+}
+.feat-sec .s-title,
+.feat-sec h2.s-title,
+.feat-sec .feat-item h4 {
+  color: #f5fff8 !important;
+  -webkit-text-fill-color: #f5fff8 !important;
+}
+.feat-sec .s-title em,
+.feat-sec h2 em {
+  color: #75d6a5 !important;
+  -webkit-text-fill-color: #75d6a5 !important;
+}
+.feat-sec .section-tag {
+  color: #08784f !important;
+  background: #e8f6ed !important;
+  border-color: rgba(196, 238, 211, .65) !important;
+}
+.feat-sec .feat-item p {
+  color: #c5ddce !important;
+}
+.feat-sec .feat-check {
+  color: #075c3e !important;
+  background: #e3f7eb !important;
+}
+
+/* Client trust section shares the deep-green background */
+.clients-sec,
+.clients-sec p,
+.clients-sec .sd {
+  color: #d5e9dc !important;
+}
+.clients-sec .s-title,
+.clients-sec h2,
+.clients-sec h3,
+.clients-sec h4 {
+  color: #f5fff8 !important;
+  -webkit-text-fill-color: #f5fff8 !important;
+}
+.clients-sec .section-tag {
+  color: #08784f !important;
+  background: #e8f6ed !important;
+  border-color: rgba(196, 238, 211, .65) !important;
+}
+
+/* Keep the footer's existing dark design while strengthening text contrast */
+footer .foot-tag,
+footer .fc a,
+footer .foot-bot p {
+  color: #c4d1ca !important;
+}
+footer .fc h5 {
+  color: #82d7a9 !important;
+}
+footer .fc a:hover {
+  color: #ffffff !important;
+}
+
+/* About Us section: enforce readable contrast on its light background. */
+.about-sec,
+.about-sec .wrap,
+.about-sec .about-grid,
+.about-sec .about-grid > div {
+  color: #244437 !important;
+}
+.about-sec .section-tag {
+  color: #087a55 !important;
+  background: #e5f4eb !important;
+  border: 1px solid #b9dfca !important;
+}
+.about-sec .s-title,
+.about-sec h2.s-title {
+  color: #183d2e !important;
+  -webkit-text-fill-color: #183d2e !important;
+  opacity: 1 !important;
+}
+.about-sec .s-title em,
+.about-sec h2.s-title em {
+  color: #07865b !important;
+  -webkit-text-fill-color: #07865b !important;
+}
+.about-sec .sd,
+.about-sec p {
+  color: #52685d !important;
+  -webkit-text-fill-color: #52685d !important;
+  opacity: 1 !important;
+}
+.about-sec .feat-list2 .fl-item {
+  color: #254638 !important;
+  -webkit-text-fill-color: #254638 !important;
+  background: #ffffff !important;
+  border-color: #d5e5da !important;
+  opacity: 1 !important;
+}
+.about-sec .feat-list2 .fl-item:hover {
+  color: #145b43 !important;
+  border-color: #83c6a2 !important;
+}
+.about-sec .fl-chk {
+  color: #087a55 !important;
+  background: #e5f5eb !important;
+}
+.about-sec .ac2 {
+  background: #ffffff !important;
+  border-color: #dce9df !important;
+}
+.about-sec .ac2 strong {
+  color: #07865b !important;
+  -webkit-text-fill-color: #07865b !important;
+}
+.about-sec .ac2 p {
+  color: #52685d !important;
+  -webkit-text-fill-color: #52685d !important;
+}
+.about-sec .btn-pri {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /login/
+Disallow: /logout/
+Disallow: /private/
+
+Sitemap: https://www.digitalpandalabs.com/sitemap.xml

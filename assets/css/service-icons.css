@@ -1,0 +1,55 @@
+/* ============================================================
+   Digital Panda Labs — unified service icons
+   One icon set (the homepage "Services" SVG icons) used everywhere:
+   nav dropdown, mobile menu, hero icon, "Explore Other Services".
+   Load this file LAST on every page.
+   ============================================================ */
+
+/* colours per service (same gradients as the homepage cards) */
+.ico-web      { --ico-bg: linear-gradient(145deg,#0c6745,#18a36c); }
+.ico-app      { --ico-bg: linear-gradient(145deg,#a54b16,#ee8b35); }
+.ico-ai       { --ico-bg: linear-gradient(145deg,#183c63,#357caa); }
+.ico-security { --ico-bg: linear-gradient(145deg,#76501d,#bd8b35); }
+.ico-erp      { --ico-bg: linear-gradient(145deg,#405b4b,#769879); }
+.ico-fintech  { --ico-bg: linear-gradient(145deg,#075c59,#16a99a); }
+.ico-data     { --ico-bg: linear-gradient(145deg,#175b78,#3198aa); }
+.ico-ml       { --ico-bg: linear-gradient(145deg,#57417c,#9472b4); }
+.ico-elearn   { --ico-bg: linear-gradient(145deg,#315d86,#6a9bc3); }
+.ico-embedded { --ico-bg: linear-gradient(145deg,#6a622c,#a69a48); }
+.ico-marketing{ --ico-bg: linear-gradient(145deg,#874c61,#c47a91); }
+.ico-it       { --ico-bg: linear-gradient(145deg,#30445e,#6483a5); }
+
+html body .di[class*="ico-"]:not(.di-img), html body .mob-si[class*="ico-"], html body .svc-hero-icon[class*="ico-"], html body .svc-related-card .ri[class*="ico-"] {
+  background: var(--ico-bg) !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  color: #fff;
+  font-size: 0 !important;
+  flex-shrink: 0;
+}
+html body .di[class*="ico-"]:not(.di-img) svg, html body .mob-si[class*="ico-"] svg, html body .svc-hero-icon[class*="ico-"] svg, html body .svc-related-card .ri[class*="ico-"] svg {
+  fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  display: block; max-width: 100%;
+}
+
+/* navbar dropdown */
+html body .di[class*="ico-"]:not(.di-img)            { width: 44px !important; height: 44px !important; border-radius: 13px !important; border: 0 !important; }
+html body .di[class*="ico-"]:not(.di-img) svg        { width: 24px; height: 24px; }
+html body .di[class*="ico-"]:not(.di-img)::before    { display: none !important; }
+
+/* mobile menu */
+html body .mob-si[class*="ico-"]        { width: 34px !important; height: 34px !important; border-radius: 10px !important; margin-right: 10px; }
+html body .mob-si[class*="ico-"] svg    { width: 20px; height: 20px; }
+
+/* hero icon */
+html body .svc-hero-icon[class*="ico-"] svg { width: 44px; height: 44px; }
+
+/* "Explore other services" cards */
+html body .svc-related-card .ri[class*="ico-"] { width: 48px !important; height: 48px !important; border-radius: 14px !important; margin-bottom: 14px; }
+html body .svc-related-card .ri[class*="ico-"] svg { width: 26px; height: 26px; }
+
+@media (max-width: 760px) {
+  html body .svc-hero-icon[class*="ico-"] svg { width: 36px; height: 36px; }
+}
+
+html body .drop-item:hover .di[class*="ico-"]:not(.di-img) { background: var(--ico-bg) !important; transform: translateY(-2px) scale(1.06) !important; }

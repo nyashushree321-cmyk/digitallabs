@@ -1,0 +1,133 @@
+
+/* Digital Panda Labs — colourful section refresh from Services to Contact */
+:root{
+ --dpl-ink:#19372e;--dpl-muted:#536b63;--dpl-green:#12845b;
+ --dpl-line:rgba(38,86,68,.15);
+}
+.srv-sec,.prod-sec,.feat-sec,.proc-sec,.about-sec,.clients-sec,.testi-sec,.contact-sec{
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.srv-sec>.wrap,.prod-sec>.wrap,.feat-sec>.wrap,.proc-sec>.wrap,
+.about-sec>.wrap,.clients-sec>.wrap,.testi-sec>.wrap,.contact-sec>.wrap{
+ position:relative;z-index:2;
+}
+.srv-sec .s-title,.prod-sec .s-title,.feat-sec .s-title,.proc-sec .s-title,
+.about-sec .s-title,.clients-sec .s-title,.testi-sec .s-title,.contact-sec .s-title{
+ color:#19372e!important;
+}
+.srv-sec .s-title em,.prod-sec .s-title em,.feat-sec .s-title em,
+.proc-sec .s-title em,.about-sec .s-title em,.clients-sec .s-title em,
+.testi-sec .s-title em,.contact-sec .s-title em{color:#087e58!important}
+.srv-sec .sd,.prod-sec .sd,.feat-sec .sd,.proc-sec .sd,.about-sec .sd,
+.clients-sec .sd,.testi-sec .sd,.contact-sec .sd,.c-info-p{color:#536b63!important}
+.srv-sec .section-tag,.prod-sec .section-tag,.feat-sec .section-tag,
+.proc-sec .section-tag,.about-sec .section-tag,.clients-sec .section-tag,
+.testi-sec .section-tag,.contact-sec .section-tag{
+ color:#08734f!important;background:rgba(255,255,255,.72)!important;
+ border:1px solid rgba(25,126,88,.22)!important;backdrop-filter:blur(8px)
+}
+/* Decorative moving colour fields */
+.srv-sec:before,.prod-sec:before,.feat-sec:before,.proc-sec:before,
+.about-sec:before,.clients-sec:before,.testi-sec:before,.contact-sec:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(rgba(49,112,87,.13) 1px,transparent 1px);
+ background-size:27px 27px;opacity:.48;
+}
+.srv-sec:after,.prod-sec:after,.feat-sec:after,.proc-sec:after,
+.about-sec:after,.clients-sec:after,.testi-sec:after,.contact-sec:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+ width:440px;height:440px;right:-180px;top:-220px;
+ border:1px solid rgba(28,119,85,.15);
+ box-shadow:0 0 0 35px rgba(28,119,85,.035),0 0 0 78px rgba(28,119,85,.025);
+ animation:dplFloat 15s ease-in-out infinite alternate;
+}
+@keyframes dplFloat{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-22px,30px,0) rotate(8deg)}}
+@keyframes dplGlow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.8;transform:scale(1.05)}}
+/* 1. Services — cool aqua / blue-green */
+.srv-sec{
+ padding-top:100px!important;padding-bottom:108px!important;
+ background:linear-gradient(128deg,#e2f1f2 0%,#eaf4f5 48%,#dcebed 100%)!important;
+}
+.srv-sec:before{background-image:linear-gradient(rgba(47,115,125,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(47,115,125,.045) 1px,transparent 1px);background-size:34px 34px;opacity:1}
+.srv-sec:after{border-color:rgba(37,119,133,.18);box-shadow:0 0 0 38px rgba(37,119,133,.045),0 0 0 86px rgba(37,119,133,.025)}
+.srv-grid{gap:22px!important}
+.srv-card{
+ position:relative;overflow:hidden;background:rgba(255,255,255,.88)!important;
+ border:1px solid #c9dfe0!important;border-radius:20px!important;
+ box-shadow:0 12px 28px rgba(29,75,78,.075)!important;
+ transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease!important;
+}
+.srv-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#168c83,#63b9ae);transform:scaleY(0);transform-origin:bottom;transition:transform .35s}
+.srv-card:hover{transform:translateY(-8px)!important;border-color:#80bcb8!important;box-shadow:0 22px 42px rgba(29,75,78,.14)!important}
+.srv-card:hover:before{transform:scaleY(1)}
+.srv-grid-label{color:#167c78!important;letter-spacing:2px}
+/* 2. Products — soft blue-lavender */
+.prod-sec{background:linear-gradient(130deg,#e8edf8 0%,#f0f2fa 52%,#e3eaf5 100%)!important}
+.prod-sec:before{background-image:radial-gradient(rgba(86,111,158,.16) 1px,transparent 1px)}
+.prod-sec:after{border-color:rgba(86,111,158,.18);box-shadow:0 0 0 38px rgba(86,111,158,.04),0 0 0 86px rgba(86,111,158,.025)}
+.prod-card{background:rgba(255,255,255,.93)!important;border-color:#d4dced!important;box-shadow:0 14px 32px rgba(43,65,105,.09)!important}
+.prod-card:hover{border-color:#9aafd4!important;box-shadow:0 24px 48px rgba(43,65,105,.15)!important}
+/* 3. Why us / feature — warm peach */
+.feat-sec{padding-top:100px!important;padding-bottom:108px!important;background:linear-gradient(125deg,#fbefe5 0%,#f8f1e9 50%,#f3e8df 100%)!important}
+.feat-sec:before{background-image:radial-gradient(rgba(171,119,78,.14) 1px,transparent 1px)}
+.feat-sec:after{border-color:rgba(183,121,77,.18);box-shadow:0 0 0 38px rgba(183,121,77,.045),0 0 0 86px rgba(183,121,77,.025)}
+.feat-sec .s-title em{color:#b66b3e!important}
+.feat-img{filter:drop-shadow(0 18px 28px rgba(105,72,48,.10))}
+.feat-item{transition:transform .28s ease}
+.feat-item:hover{transform:translateX(5px)}
+.feat-check{background:#fff1e5!important;color:#a95c32!important;border:1px solid #efd2bd}
+/* 4. Process — mint green */
+.proc-sec{background:linear-gradient(130deg,#e2f2e9 0%,#edf6ef 52%,#dceee4 100%)!important}
+.proc-sec:before{background-image:linear-gradient(rgba(39,112,77,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(39,112,77,.045) 1px,transparent 1px);background-size:32px 32px;opacity:1}
+.proc-sec:after{border-color:rgba(29,128,82,.18)}
+.ps{transition:transform .35s ease,filter .35s ease}
+.ps:hover{transform:translateY(-8px);filter:drop-shadow(0 12px 15px rgba(26,91,60,.12))}
+.ps-num{box-shadow:0 7px 18px rgba(28,106,68,.12)}
+/* 5. About — pale rose / mauve */
+.about-sec{padding-top:100px!important;padding-bottom:108px!important;background:linear-gradient(125deg,#f4e9ed 0%,#f8eff1 52%,#f1e5eb 100%)!important}
+.about-sec:before{background-image:radial-gradient(rgba(151,92,117,.14) 1px,transparent 1px)}
+.about-sec:after{border-color:rgba(151,92,117,.17);box-shadow:0 0 0 38px rgba(151,92,117,.04),0 0 0 86px rgba(151,92,117,.025)}
+.about-sec .s-title em{color:#a05275!important}
+.about-sec .ac2{background:rgba(255,255,255,.84)!important;border:1px solid #ead2dc!important;box-shadow:0 10px 24px rgba(106,60,80,.07)!important;transition:transform .3s,box-shadow .3s}
+.about-sec .ac2:hover{transform:translateY(-6px);box-shadow:0 18px 32px rgba(106,60,80,.12)!important}
+/* 6. Clients — soft sky blue */
+.clients-sec{background:linear-gradient(125deg,#e5eff7 0%,#edf4f8 50%,#e0ebf4 100%)!important}
+.clients-sec:before{background-image:radial-gradient(rgba(67,113,151,.15) 1px,transparent 1px)}
+.clients-sec:after{border-color:rgba(67,113,151,.18);box-shadow:0 0 0 38px rgba(67,113,151,.04),0 0 0 86px rgba(67,113,151,.025)}
+.clients-sec .s-title em{color:#397da7!important}
+.client-logo{background:rgba(255,255,255,.9)!important;border:1px solid #d1e0eb!important;box-shadow:0 8px 20px rgba(42,77,108,.06)!important;transition:transform .3s,box-shadow .3s,border-color .3s!important}
+.client-logo:hover{transform:translateY(-6px) scale(1.025)!important;border-color:#8eb5d1!important;box-shadow:0 16px 30px rgba(42,77,108,.13)!important}
+/* 7. Testimonials — pale butter / sand */
+.testi-sec{background:linear-gradient(125deg,#f5f0df 0%,#faf7eb 50%,#f0ecd9 100%)!important}
+.testi-sec:before{background-image:radial-gradient(rgba(153,126,65,.15) 1px,transparent 1px)}
+.testi-sec:after{border-color:rgba(153,126,65,.18);box-shadow:0 0 0 38px rgba(153,126,65,.04),0 0 0 86px rgba(153,126,65,.025)}
+.testi-sec .s-title em{color:#94732d!important}
+.tc{background:rgba(255,255,255,.92)!important;border-color:#e8dfc4!important;box-shadow:0 10px 25px rgba(92,77,38,.07)!important}
+.tc:hover{transform:translateY(-7px)!important;box-shadow:0 20px 38px rgba(92,77,38,.13)!important}
+/* 8. Contact — light teal with clear outlined information and form fields */
+.contact-sec{background:linear-gradient(125deg,#e1f0ed 0%,#edf5f2 52%,#dcece8 100%)!important}
+.contact-sec:before{background-image:linear-gradient(rgba(30,112,91,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(30,112,91,.045) 1px,transparent 1px);background-size:34px 34px;opacity:1}
+.contact-sec:after{border-color:rgba(30,112,91,.18)}
+.c-it{background:rgba(255,255,255,.86)!important;border:1px solid #cbded8!important;border-radius:14px;box-shadow:0 7px 18px rgba(35,83,70,.06);transition:transform .28s,border-color .28s,box-shadow .28s}
+.c-it:hover{transform:translateY(-4px);border-color:#86b9aa!important;box-shadow:0 14px 28px rgba(35,83,70,.12)}
+.cf-wrap{background:rgba(255,255,255,.96)!important;border:1px solid #cbded8!important;box-shadow:0 18px 42px rgba(35,83,70,.11)!important}
+.fg input,.fg textarea,.fg select{border:1px solid #c5d6cf!important;outline:0}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:#178665!important;box-shadow:0 0 0 3px rgba(23,134,101,.13)!important}
+/* Section/card motion */
+.reveal-ready .reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
+.srv-card:nth-child(2),.prod-card:nth-child(2),.tc:nth-child(2){transition-delay:.08s!important}
+.srv-card:nth-child(3),.prod-card:nth-child(3),.tc:nth-child(3){transition-delay:.16s!important}
+.srv-card:nth-child(4),.tc:nth-child(4){transition-delay:.12s!important}
+.srv-card:nth-child(5),.tc:nth-child(5){transition-delay:.20s!important}
+.srv-card:nth-child(6),.tc:nth-child(6){transition-delay:.28s!important}
+@media(max-width:900px){
+ .srv-sec,.feat-sec,.about-sec{padding-top:76px!important;padding-bottom:82px!important}
+}
+@media(max-width:650px){
+ .srv-sec:after,.prod-sec:after,.feat-sec:after,.proc-sec:after,.about-sec:after,.clients-sec:after,.testi-sec:after,.contact-sec:after{width:300px;height:300px;right:-190px;top:-150px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+ .reveal-ready .reveal{opacity:1;transform:none}
+}

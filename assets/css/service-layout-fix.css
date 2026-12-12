@@ -1,0 +1,95 @@
+/* Service page spacing + responsive alignment repair. Scoped only to service detail pages. */
+html, body.svc-page { width:100%; max-width:100%; overflow-x:hidden !important; }
+body.svc-page { margin:0 !important; }
+.svc-page .ann-bar { margin:0 !important; }
+.svc-page #navbar { margin:0 !important; }
+.svc-page .svc-breadcrumb {
+  width:min(1200px, calc(100% - 48px)) !important;
+  max-width:1200px !important;
+  margin:10px auto 0 !important;
+  padding:8px 0 0 !important;
+  box-sizing:border-box !important;
+}
+.svc-page .svc-hero {
+  width:min(1240px, calc(100% - 48px)) !important;
+  max-width:1240px !important;
+  margin:12px auto 28px !important;
+  box-sizing:border-box !important;
+}
+.svc-page .svc-wrap {
+  width:min(1240px, calc(100% - 48px)) !important;
+  max-width:1240px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+.svc-page .svc-section { scroll-margin-top:90px; }
+.svc-page .svc-hero h1,
+.svc-page .svc-h2,
+.svc-page .svc-feat-card h4,
+.svc-page .svc-step h4,
+.svc-page .svc-related-card h5 { overflow-wrap:anywhere !important; }
+.svc-page img, .svc-page video, .svc-page iframe { max-width:100%; }
+@media (max-width:760px) {
+  .svc-page .svc-breadcrumb {
+    width:calc(100% - 32px) !important;
+    margin:8px auto 0 !important;
+    padding:6px 0 0 !important;
+    font-size:12px !important;
+  }
+  .svc-page .svc-hero {
+    width:calc(100% - 28px) !important;
+    margin:8px auto 20px !important;
+    padding:24px 20px !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:14px !important;
+    text-align:left !important;
+  }
+  .svc-page .svc-hero > div { min-width:0 !important; width:100%; }
+  .svc-page .svc-hero h1 {
+    font-size:clamp(1.85rem,7.5vw,2.55rem) !important;
+    line-height:1.12 !important;
+    margin:8px 0 12px !important;
+    letter-spacing:-.035em !important;
+  }
+  .svc-page .svc-hero-sub { font-size:15px !important; line-height:1.65 !important; }
+  .svc-page .svc-hero-btns { display:grid !important; grid-template-columns:1fr !important; gap:10px !important; margin-top:20px !important; }
+  .svc-page .svc-hero-btns a { width:100% !important; min-width:0 !important; min-height:48px !important; box-sizing:border-box !important; }
+  .svc-page .svc-wrap { width:calc(100% - 28px) !important; }
+  .svc-page .svc-section { margin:14px 0 !important; padding:22px 18px !important; }
+  .svc-page .svc-feat-grid { grid-template-columns:minmax(0,1fr) !important; gap:13px !important; }
+  .svc-page .svc-feat-card { min-height:0 !important; padding:20px !important; }
+  .svc-page .svc-step-grid, .svc-page .svc-benefit-grid, .svc-page .svc-related-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .svc-page .svc-cta { padding:24px 18px !important; }
+  .svc-page footer { overflow:hidden; }
+}
+@media (min-width:761px) and (max-width:1024px) {
+  .svc-page .svc-hero { width:calc(100% - 40px) !important; grid-template-columns:72px minmax(0,1fr) !important; padding:34px !important; }
+  .svc-page .svc-wrap { width:calc(100% - 40px) !important; }
+}
+
+/* ── FIX: big empty gap inside the hero card, below the navbar ──
+   service-dark-motion.css has ".svc-hero > * { position:relative }" which turned the two
+   decorative glow blobs (.svc-glow1 / .svc-glow2, 420px tall) into normal grid items,
+   pushing the hero text far down. Put them back out of the layout flow. */
+.svc-page .svc-hero { position: relative !important; align-content: center !important; }
+.svc-page .svc-hero > .svc-glow1,
+.svc-page .svc-hero > .svc-glow2 {
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  grid-column: auto !important;
+}
+.svc-page .svc-hero > .svc-hero-icon,
+.svc-page .svc-hero > div:not(.svc-glow1):not(.svc-glow2) { position: relative; z-index: 1; }
+.svc-page .svc-hero { min-height: 0 !important; }
+
+/* ── Mobile menu on dark service pages: readable text, correct colours ── */
+.svc-page .mob { background:#0b141d !important; border-top:1px solid rgba(93,184,160,.2) !important; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+.svc-page .mob-links > li > a { color:#e8f0f6 !important; }
+.svc-page .mob-sub a { color:#c3d2de !important; }
+.svc-page .mob-links > li > a:hover, .svc-page .mob-sub a:hover { color:#fff !important; background:rgba(54,214,160,.14) !important; }
+.svc-page .mob-div { background:rgba(255,255,255,.12) !important; }
+.svc-page .mob-cta-sec { color:#e8f0f6 !important; border-color:rgba(199,222,238,.34) !important; }
+.svc-page .mob-cta-pri { background:linear-gradient(120deg,#19a879,#27c895) !important; color:#041a16 !important; }
+.svc-page .mob { padding-bottom: calc(48px + env(safe-area-inset-bottom,0px)) !important; }
